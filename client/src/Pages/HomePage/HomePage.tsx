@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { InDevelopmentModal } from '../../components/Modals/InDevelopmentModal/InDevelopmentModal';
+// import { InDevelopmentModal } from '../../components/Modals/InDevelopmentModal/InDevelopmentModal';
 import { UpdatesModal } from '../../components/Modals/UpdatesModal/UpdatesModal';
 import { SideMenu } from '../../components/Modals/SideMenuModal/SideMenuModal'
 import { HelpModal } from '../../components/Modals/HelpModal/HelpModal';
@@ -16,6 +16,7 @@ export const HomePage = ({ onStartOffline, onStartOnline, onStartCpu }: HomePage
   const [showUpdates, setShowUpdates] = useState(true);
   const [showHelp, setShowHelp] = useState(false);
   const [showSideMenu, setShowSideMenu] = useState(false);
+  // const [showDevModal, setShowDevModal] = useState(false);
   const [showDifficulty, setShowDifficulty] = useState(false);
   const [showPasswordModal, setShowPasswordModal] = useState(false);
   const [feedback, setFeedback] = useState<{ show: boolean, message: string }>({ show: false, message: '' });
@@ -61,6 +62,8 @@ export const HomePage = ({ onStartOffline, onStartOnline, onStartCpu }: HomePage
             onBack={() => setShowDifficulty(false)} 
         />
       )}
+      
+      {/* {showDevModal && <InDevelopmentModal onClose={() => setShowDevModal(false)} />} */}
 
       <button 
         className={`menu-trigger-btn ${showSideMenu ? 'pushed' : ''}`} 
