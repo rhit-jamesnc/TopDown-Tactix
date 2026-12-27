@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 // import { InDevelopmentModal } from '../../components/Modals/InDevelopmentModal/InDevelopmentModal';
+import { UpdatesModal } from '../../components/Modals/UpdatesModal/UpdatesModal';
 import { SideMenu } from '../../components/Modals/SideMenuModal/SideMenuModal'
 import { HelpModal } from '../../components/Modals/HelpModal/HelpModal';
 import { DifficultySelection } from '../../components/Modals/DifficultySelection/DifficultySelection';
@@ -11,6 +12,8 @@ import './HomePage.css';
 import { FeedbackModal } from '../../components/Modals/FeedbackModal/FeedbackModal';
 
 export const HomePage = ({ onStartOffline, onStartOnline, onStartCpu }: HomePageProps) => {
+  const [showDevModal, setShowDevModal] = useState(true);
+  const [showUpdates, setShowUpdates] = useState(true);
   const [showHelp, setShowHelp] = useState(false);
   const [showSideMenu, setShowSideMenu] = useState(false);
   // const [showDevModal, setShowDevModal] = useState(false);
@@ -33,6 +36,12 @@ export const HomePage = ({ onStartOffline, onStartOnline, onStartCpu }: HomePage
   
   return (
     <div className="home-screen">
+      {showDevModal && <InDevelopmentModal onClose={() => setShowDevModal(false)} />}
+
+      {showUpdates && (
+        <UpdatesModal onClose={() => setShowUpdates(false)} />
+      )}
+
       {showPasswordModal && (
         <AdminPasswordModal 
           onClose={() => setShowPasswordModal(false)} 
@@ -65,7 +74,11 @@ export const HomePage = ({ onStartOffline, onStartOnline, onStartCpu }: HomePage
 
       <SideMenu 
         isOpen={showSideMenu} 
-        onOpenAdmin={() => setShowPasswordModal(true)} 
+        onOpenAdmin={() => setShowPasswordModal(true)}
+        onOpenUpdates={() => {
+            setShowUpdates(true);
+            setShowSideMenu(false);
+        }} 
       />
 
       <button className="help-btn" onClick={() => setShowHelp(true)}>
